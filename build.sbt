@@ -38,7 +38,7 @@ libraryDependencies ++= Seq(
   jdbc,
   evolutions,
   "org.scala-stm" %% "scala-stm" % "0.11.1",
-  "org.postgresql" % "postgresql" % "42.7.14",
+  "org.postgresql" % "postgresql" % "42.7.15",
   "org.specs2" %% "specs2-junit" % "4.23.0" % "test",
   "org.specs2" %% "specs2-matcher-extra" % "4.23.0" % "test",
   "org.specs2" %% "specs2-scalacheck" % "4.23.0" % "test",
