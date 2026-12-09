@@ -2,7 +2,7 @@
 #
 # The staged app is pure JVM bytecode, identical on every platform, so build it once natively
 # instead of under QEMU for each target platform.
-FROM --platform=$BUILDPLATFORM node:24.22.3-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS node
+FROM --platform=$BUILDPLATFORM node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS node
 
 FROM --platform=$BUILDPLATFORM sbtscala/scala-sbt:eclipse-temurin-jammy-21.0.2_13_1.10.2_3.5.1@sha256:32c8dfdcbd9220d9d392a53e20699995a386deb678773490d195f108bd6f5356 AS build
 # sbt-less compiles the stylesheets with node; jammy's apt package is Node 12
