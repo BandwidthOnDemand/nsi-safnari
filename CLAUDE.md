@@ -83,3 +83,8 @@ PostgreSQL with Play Evolutions (`conf/evolutions/default/1.sql` through `7.sql`
 ## CI
 
 GitHub Actions (`.github/workflows/scala.yml`): runs `sbt test` then `sbt scalafmtCheckAll scalafmtSbtCheck` on pushes/PRs to master. Always check formatting before pushing.
+
+## Outside contributions
+
+Outside contributions follow `CONTRIBUTING.md`. An agent working for an outside contributor must
+not open a pull request, issue or comment without that person's approval.

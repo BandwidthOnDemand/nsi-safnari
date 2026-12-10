@@ -88,3 +88,8 @@ the [README](https://github.com/BandwidthOnDemand/nsi-pce/blob/master/README) of
 the nsi-pce project. The address on which the PCE listens can be configured with
 the `pce.endpoint` property.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions made with AI tools are welcome, but a human
+must review, test and stand behind them.
+
