@@ -58,11 +58,6 @@
       "enabled": false
     },
     {
-      "description": "Test-only Jetty 9.4 under htmlunit-driver; Jetty 10+ is a different API",
-      "matchPackageNames": ["org.eclipse.jetty:**", "org.eclipse.jetty.websocket:**"],
-      "allowedVersions": "<9.5"
-    },
-    {
       "description": "plexus-xml 4 is built on Maven 4's xml API; maven-model 3.9 needs the 3.x line",
       "matchPackageNames": ["org.codehaus.plexus:plexus-xml"],
       "allowedVersions": "<4"

@@ -27,10 +27,12 @@ lazy val mavenCommand = SettingKey[String]("maven-command", "Command to run mave
 lazy val deployDist = taskKey[File]("Deploy distribution using maven")
 
 val playVersion = "3.0.12"
-val playNsiSupportVersion = "3.1.1"
+val playNsiSupportVersion = "3.1.2"
 
 // play-test's unused WithBrowser helper pulls Appium through FluentLenium.
 ThisBuild / excludeDependencies += ExclusionRule("io.appium")
+// Play adds play-test itself; exclude HtmlUnit's unused WebSocket client on every path.
+ThisBuild / excludeDependencies += ExclusionRule("org.eclipse.jetty.websocket", "websocket-client")
 
 libraryDependencies ++= Seq(
   guice,
@@ -72,17 +74,7 @@ dependencyOverrides ++= Seq(
   "org.jline" % "jline-terminal" % "3.30.17",
   "org.jline" % "jline-terminal-jni" % "3.30.17",
   "org.jline" % "jline-native" % "3.30.17",
-  // Selenium/HtmlUnit test-only deps (via play-test's WithBrowser helper, unused by this
-  // app): opentelemetry-api and jetty-http can move within their own line without
-  // disturbing the selenium-api version htmlunit-driver 4.13.0 was built against.
-  "io.opentelemetry" % "opentelemetry-api" % "1.68.0",
-  "org.eclipse.jetty" % "jetty-http" % "9.4.58.v20250814",
-  "org.eclipse.jetty" % "jetty-client" % "9.4.58.v20250814",
-  "org.eclipse.jetty" % "jetty-io" % "9.4.58.v20250814",
-  "org.eclipse.jetty" % "jetty-util" % "9.4.58.v20250814",
-  "org.eclipse.jetty.websocket" % "websocket-api" % "9.4.58.v20250814",
-  "org.eclipse.jetty.websocket" % "websocket-client" % "9.4.58.v20250814",
-  "org.eclipse.jetty.websocket" % "websocket-common" % "9.4.58.v20250814"
+  "io.opentelemetry" % "opentelemetry-api" % "1.68.0"
 )
 
 val gitHeadCommitSha = settingKey[String]("git HEAD SHA")
